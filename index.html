@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title> Bug Diary</title>
+
+
+        <style>
+            body {
+                background-color: #0f172a;
+                color: #e5e7eb;
+                font-family: monospace;
+                margin: 0;
+                padding: 0;
+
+            }
+
+
+            .container {
+                max-width: 800px;
+                margin: auto;
+                padding: 20px;
+
+            }
+
+            h1 {
+                text-align: center;
+                color: #22c55e;
+
+            }
+
+
+            input, textarea, select {
+                width: 100%;
+                margin: 8px 0;
+                padding: 10px;
+                border-radius: 6px;
+                border: none;
+                background: #020217;
+                color: #e5e7eb;
+
+            }
+
+            button {
+                background: #22c55e;
+                color: black;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 6px;
+                font-weight: bold;
+                cursor: pointer;
+                margin-top: 10px;
+
+            }
+
+            button:hover {
+                background: #16a34a;
+
+            }
+
+
+            .bug {
+                 background: #020617;
+                 padding: 15px;
+                 border-radius: 10px;
+      margin-top: 15px;
+      border-left: 4px solid #22c55e;
+      
+            }
+
+            .bug h3 {
+                margin: 0;
+                color: #38bdf8;
+
+            }
+
+            .small {
+                color: #94a3b8;
+                font-size: 14px;
+
+            }
+       
+        </style>
+    </head>
+
+
+    <body>
+        <div class="container">
+            <h1>Bug Diary</h1>
+
+
+            <h2>Add New Bug</h2>
+
+
+            <input id="title" placeholder="Bug title">
+
+             <select id="tech">
+      <option>JavaScript</option>
+      <option>HTML / CSS</option>
+      <option>Python</option>
+      <option>Arduino</option>
+      <option>Other</option>
+    </select>
+
+
+    <textarea id="error" placeholder="Error / Problem"></textarea>
+    <textarea id="solution" placeholder="Solution"></textarea>
+    <textarea id="Lesson" placeholder="Lesson Learned"></textarea>
+
+    <button onclick="addBug()">Save Bug</button>
+
+
+    <h2> Bug History</h2>
+    <div id="bugs"></div>
+        </div>
+
+
+        <script>
+            let bugs = JSON.parse(localStorage.getItem('bugs') || '[]');
+
+
+            function addBug() {
+                const bug = {
+                    title: title.value,
+                    tech: tech.value,
+                    error: error.value,
+                    solution: solution.value,
+                    lesson: Lesson.value,
+                    date: new Date().toLocaleString()
+
+                };
+
+                bugs.push(bug);
+                localStorage.setItem('bugs', JSON.stringify(bugs));
+                clearForm();
+                renderBugs();
+
+            }
+
+
+              function renderBugs() {
+      bugsDiv.innerHTML = "";
+      bugs.forEach(bug => {
+        bugsDiv.innerHTML += `
+          <div class="bug">
+            <h3>${bug.title}</h3>
+            <p class="small">🛠 ${bug.tech} | ⏰ ${bug.date}</p>
+            <p><b>Error:</b> ${bug.error}</p>
+            <p><b>Solution:</b> ${bug.solution}</p>
+            <p><b>Lesson:</b> ${bug.lesson}</p>
+          </div>
+        `;
+      });
+    }
+
+
+     function clearForm() {
+      title.value = "";
+      error.value = "";
+      solution.value = "";
+      lesson.value = "";
+    }
+
+
+    const bugsDiv = document.getElementById("bugs");
+    renderBugs();
+        </script>
+    </body>
+</html>
